@@ -1,0 +1,212 @@
+/* ===== GLOBAL RESET & FONT ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Ganti ke font yang modern jika memungkinkan, misalnya Inter atau Poppins. 
+       Di sini saya pakai 'Arial' sebagai fallback aman. */
+    font-family: "Arial", sans-serif; 
+}
+
+/* ===== BACKGROUND & LAYOUT UTAMA ===== */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Background yang senada dengan desain sebelumnya */
+    background: linear-gradient(135deg, #f0f4f8, #e0e8f0); 
+}
+
+/* ===== KOTAK UTAMA (LOGIN/REGISTER/CREATE/EDIT) ===== */
+
+/* Kotak untuk Login/Register (auth-box) dan Create/Edit (form-container) */
+.auth-box, .form-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 90%; /* Responsif */
+    max-width: 450px; /* Lebar maksimum untuk form */
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Judul */
+h2 {
+    margin-bottom: 25px;
+    color: #2d3436;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ===== STYLING KHUSUS LOGIN/REGISTER (INPUT GROUP) ===== */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #636e72;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 40px; /* ruang buat ikon */
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #0984e3;
+    box-shadow: 0 0 5px rgba(9,132,227,0.3);
+}
+
+/* ===== STYLING KHUSUS CREATE/EDIT (FORM GROUP) ===== */
+
+.form-container form {
+    text-align: left; /* Teks dan input rata kiri di dalam container form */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2d3436;
+    font-size: 14px;
+}
+
+.form-group .required {
+    color: #d63031;
+}
+
+/* Style untuk semua input teks, number, dan textarea di dalam form-group */
+.form-group input:not([type="submit"]), 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px; /* Lebih kotak dari input login */
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box; 
+    resize: vertical; /* Hanya bisa resize vertikal untuk textarea */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #0984e3;
+    box-shadow: 0 0 5px rgba(9,132,227,0.3);
+}
+
+
+/* ===== PESAN & FEEDBACK ===== */
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.error {
+    background: #ffe0e0;
+    color: #d63031;
+    border: 1px solid #d63031;
+}
+
+.success {
+    background: #e0fff4;
+    color: #00b894;
+    border: 1px solid #00b894;
+}
+
+/* ===== TOMBOL UMUM (PRIMARY & SECONDARY) ===== */
+
+/* Container untuk tombol aksi (Simpan dan Batal) */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Tombol Utama (Login, Register, Simpan/Update) */
+.btn-primary, 
+button[type="submit"],
+.auth-box button {
+    flex-grow: 1; /* Biar memenuhi container */
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #0984e3; /* Biru utama */
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none; /* Penting untuk tag <a> yang dijadikan tombol */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover,
+.auth-box button:hover {
+    background: #0d6efd; /* Biru sedikit lebih gelap saat hover */
+    box-shadow: 0 4px 8px rgba(9, 132, 227, 0.4);
+}
+
+/* Tombol Sekunder (Batal/Cancel) */
+.btn-secondary {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    background: #f8f9fa; /* Warna terang */
+    color: #6c757d; /* Abu-abu gelap */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+
+/* ===== ANIMASI ===== */
+@keyframes fadeIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
