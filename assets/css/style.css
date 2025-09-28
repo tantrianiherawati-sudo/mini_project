@@ -1,41 +1,127 @@
-/* ===== GLOBAL RESET & FONT ===== */
+/* ===== 1. ROOT & GLOBAL RESET ===== */
+:root {
+    /* Skema Warna Konsisten */
+    --color-primary: #0984e3; /* Biru Utama (Dari form Anda) */
+    --color-primary-dark: #0d6efd;
+    --color-secondary: #f8f9fa; /* Abu-abu Terang */
+    --color-success: #00b894; /* Hijau */
+    --color-danger: #d63031; /* Merah */
+    --color-warning: #ffc107; /* Kuning (untuk edit icon) */
+    --color-text: #2d3436; /* Abu-abu Gelap untuk Teks */
+    --color-light-bg: #f0f4f8; /* Latar Belakang */
+    --color-white: #ffffff;
+    --border-radius-form: 25px; /* Radius untuk Input Login/Button Utama */
+    --border-radius-box: 20px; /* Radius untuk Kotak Utama */
+    --border-radius-table: 6px; /* Radius untuk Elemen Tabel/Umum */
+    --shadow-light: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    /* Ganti ke font yang modern jika memungkinkan, misalnya Inter atau Poppins. 
-       Di sini saya pakai 'Arial' sebagai fallback aman. */
-    font-family: "Arial", sans-serif; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Arial"; 
 }
 
-/* ===== BACKGROUND & LAYOUT UTAMA ===== */
+/* ===== 2. BODY & WRAPPER LAYOUT (Gabungan Dashboard & Form) ===== */
+
+/* Untuk halaman form (login, create, edit) */
 body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    /* Background yang senada dengan desain sebelumnya */
-    background: linear-gradient(135deg, #f0f4f8, #e0e8f0); 
+    background: linear-gradient(135deg, var(--color-light-bg), #e0e8f0); 
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
 }
 
-/* ===== KOTAK UTAMA (LOGIN/REGISTER/CREATE/EDIT) ===== */
+/* Untuk halaman dashboard/index.php */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
-/* Kotak untuk Login/Register (auth-box) dan Create/Edit (form-container) */
+/* --- KOTAK UTAMA FORM (LOGIN/REGISTER/CREATE/EDIT) --- */
 .auth-box, .form-container {
-    background: #fff;
+    background: var(--color-white);
     padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    width: 90%; /* Responsif */
-    max-width: 450px; /* Lebar maksimum untuk form */
+    border-radius: var(--border-radius-box);
+    box-shadow: var(--shadow-light);
+    width: 90%; 
+    max-width: 450px; 
     text-align: center;
     animation: fadeIn 0.6s ease-in-out;
+    /* Posisi di tengah layar hanya untuk halaman Form */
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
-/* Judul */
-h2 {
+/* ===== 3. DASHBOARD/INDEX.PHP STYLES (HEADER & CONTAINER) ===== */
+
+/* --- HEADER / NAVIGATION --- */
+.main-header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 15px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+.user-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1em;
+}
+
+.user-nav span {
+    font-weight: 400;
+}
+
+.user-nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: var(--border-radius-table);
+    transition: background-color 0.2s;
+}
+
+.user-nav a:hover {
+    background-color: var(--color-primary-dark);
+}
+
+
+/* --- MAIN CONTENT CONTAINER (Halaman Index) --- */
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto; /* Margin atas-bawah yang lebih besar */
+    padding: 20px;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-table);
+    box-shadow: var(--shadow-light);
+    flex-grow: 1;
+}
+
+/* ===== 4. FORM & INPUT STYLES (Form Group dari form sebelumnya) ===== */
+
+h1, h2 {
     margin-bottom: 25px;
-    color: #2d3436;
+    color: var(--color-text);
     font-size: 24px;
     display: flex;
     align-items: center;
@@ -43,7 +129,7 @@ h2 {
     gap: 10px;
 }
 
-/* ===== STYLING KHUSUS LOGIN/REGISTER (INPUT GROUP) ===== */
+/* --- Login/Register Input Group --- */
 .input-group {
     position: relative;
     margin-bottom: 20px;
@@ -56,27 +142,27 @@ h2 {
     transform: translateY(-50%);
     color: #636e72;
     font-size: 14px;
+    z-index: 10;
 }
 
 .input-group input {
     width: 100%;
-    padding: 12px 12px 12px 40px; /* ruang buat ikon */
+    padding: 12px 12px 12px 40px; 
     border: 1px solid #ccc;
-    border-radius: 25px;
+    border-radius: var(--border-radius-form);
     font-size: 14px;
     outline: none;
     transition: 0.3s;
 }
 
 .input-group input:focus {
-    border-color: #0984e3;
+    border-color: var(--color-primary);
     box-shadow: 0 0 5px rgba(9,132,227,0.3);
 }
 
-/* ===== STYLING KHUSUS CREATE/EDIT (FORM GROUP) ===== */
-
+/* --- Create/Edit Form Group --- */
 .form-container form {
-    text-align: left; /* Teks dan input rata kiri di dalam container form */
+    text-align: left;
 }
 
 .form-group {
@@ -87,36 +173,212 @@ h2 {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
-    color: #2d3436;
+    color: var(--color-text);
     font-size: 14px;
 }
 
 .form-group .required {
-    color: #d63031;
+    color: var(--color-danger);
 }
 
-/* Style untuk semua input teks, number, dan textarea di dalam form-group */
-.form-group input:not([type="submit"]), 
+.form-group input:not([type="submit"]):not([type="button"]), 
 .form-group textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
-    border-radius: 8px; /* Lebih kotak dari input login */
+    border-radius: 8px; 
     font-size: 14px;
     outline: none;
     transition: 0.3s;
     box-sizing: border-box; 
-    resize: vertical; /* Hanya bisa resize vertikal untuk textarea */
+    resize: vertical;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: #0984e3;
+    border-color: var(--color-primary);
     box-shadow: 0 0 5px rgba(9,132,227,0.3);
 }
 
+/* ===== 5. BUTTONS (Umum & Form) ===== */
 
-/* ===== PESAN & FEEDBACK ===== */
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: var(--border-radius-table);
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- Primary (Search, Tambah Data, Simpan/Update) --- */
+.btn-primary, 
+button[type="submit"],
+.auth-box button {
+    padding: 12px; /* Dibuat lebih besar untuk form */
+    border-radius: var(--border-radius-form); /* Dibuat bulat untuk form */
+    background: var(--color-primary); 
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: bold;
+    flex-grow: 1; 
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover,
+.auth-box button:hover {
+    background: var(--color-primary-dark); 
+    box-shadow: 0 4px 8px rgba(9, 132, 227, 0.4);
+}
+
+/* --- Secondary (Batal/Cancel/Reset) --- */
+.btn-secondary, .btn-reset {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius-form);
+    background: var(--color-secondary);
+    color: #6c757d; 
+    font-size: 16px;
+    font-weight: bold;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-reset { /* Penyesuaian untuk tombol reset di index.php */
+    padding: 8px 15px;
+    font-size: 1em;
+    border-radius: var(--border-radius-table);
+}
+
+.btn-secondary:hover, .btn-reset:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+/* Container untuk tombol aksi (Simpan dan Batal) di form */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* ===== 6. DASHBOARD CONTROLS (Search & Add Button) ===== */
+.controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-form input[type="text"] {
+    width: 300px;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-table); /* Lebih kotak untuk search bar */
+}
+
+.btn-search {
+    padding: 8px 15px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: var(--border-radius-table);
+}
+
+/* ===== 7. TABLE STYLES ===== */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead th {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-primary-dark);
+}
+
+tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa; /* Latar belakang terang untuk baris genap */
+}
+
+tbody tr:hover {
+    background-color: #e9ecef; 
+}
+
+tbody td {
+    padding: 12px 15px;
+    vertical-align: top;
+}
+
+/* Table Specific Alignment */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.item-name {
+    font-weight: 600;
+}
+
+/* Action Buttons (CRUD Icon) */
+.action-buttons {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: var(--color-white);
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+}
+
+.btn-action:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.btn-edit {
+    background-color: var(--color-warning); 
+}
+
+.btn-delete {
+    background-color: var(--color-danger); 
+}
+
+/* ===== 8. PESAN & FEEDBACK ===== */
 .message {
     padding: 12px;
     border-radius: 8px;
@@ -127,86 +389,70 @@ h2 {
 
 .error {
     background: #ffe0e0;
-    color: #d63031;
-    border: 1px solid #d63031;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
 }
 
 .success {
     background: #e0fff4;
-    color: #00b894;
-    border: 1px solid #00b894;
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
 }
 
-/* ===== TOMBOL UMUM (PRIMARY & SECONDARY) ===== */
-
-/* Container untuk tombol aksi (Simpan dan Batal) */
-.form-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 25px;
-}
-
-/* Tombol Utama (Login, Register, Simpan/Update) */
-.btn-primary, 
-button[type="submit"],
-.auth-box button {
-    flex-grow: 1; /* Biar memenuhi container */
-    padding: 12px;
-    border: none;
-    border-radius: 25px;
-    background: #0984e3; /* Biru utama */
-    color: #fff;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-    text-decoration: none; /* Penting untuk tag <a> yang dijadikan tombol */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-primary:hover,
-button[type="submit"]:hover,
-.auth-box button:hover {
-    background: #0d6efd; /* Biru sedikit lebih gelap saat hover */
-    box-shadow: 0 4px 8px rgba(9, 132, 227, 0.4);
-}
-
-/* Tombol Sekunder (Batal/Cancel) */
-.btn-secondary {
-    flex-grow: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 25px;
-    background: #f8f9fa; /* Warna terang */
-    color: #6c757d; /* Abu-abu gelap */
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-    text-decoration: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-secondary:hover {
-    background: #e9ecef;
-    border-color: #adb5bd;
-}
-
-
-/* ===== ANIMASI ===== */
+/* ===== 9. ANIMASI & RESPONSIVE ===== */
 @keyframes fadeIn {
     from {
-        transform: translateY(-20px);
+        transform: translateY(-20px) scale(0.95);
         opacity: 0;
     }
     to {
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
         opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header Responsive */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    /* Control Bar Responsive */
+    .controls-bar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+
+    .search-form {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .search-form input[type="text"] {
+        flex-grow: 1;
+        width: 100%; 
+    }
+    
+    .btn-add {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Form Box Responsive */
+    .auth-box, .form-container {
+        padding: 25px;
+        border-radius: 15px;
+        /* Hapus transform: translate untuk menghindari masalah di mobile saat keyboard muncul */
+        position: static;
+        transform: none;
+        margin: 20px auto; 
+    }
+    
+    /* Tombol Form Responsive */
+    .form-actions {
+        flex-direction: column;
     }
 }
